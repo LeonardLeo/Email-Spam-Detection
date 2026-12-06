@@ -125,6 +125,10 @@ The previous test partition is reused for this exploratory comparison; it is not
 
 After running `python refine.py`, run `python predict.py` and type or paste a message. The command uses the refined model bundle and its stored threshold, rather than the classifier's default decision rule. Input is processed locally; only the label, score and threshold are printed. The score is not a calibrated probability. Load only trusted model bundles.
 
+## End-to-end validation
+
+After training, `python validate_inference.py` reloads the saved refined model and verifies that the predicted class uses its stored threshold. The automated workflow records this check in `results/inference_validation.json` and captures the installed dependencies in `results/environment.txt`. This verifies integration, not new predictive accuracy.
+
 ## Limitations
 
 This is an offline classification experiment. The split does not measure future performance or guarantee that related email campaigns fall into separate partitions. Text-only predictions cannot inspect malicious attachments, sender authenticity or phishing links. Model-estimated probabilities are not independently calibrated, and performance may change when the distribution of messages changes.
