@@ -65,6 +65,7 @@ Activate the environment with `.venv\Scripts\activate` on Windows or `source .ve
 python -m pip install -r requirements.txt
 python -m pytest -q
 python train.py
+python refine.py
 ```
 
 The default command reads the dataset supplied with this repository. Another CSV can be used if it follows the same text and label schema.
@@ -119,6 +120,10 @@ Class-weighted logistic regression with combined word and character features ach
 The increase in recall comes with false alarms. The appropriate threshold depends on the relative costs of missing spam and incorrectly blocking legitimate messages.
 
 The previous test partition is reused for this exploratory comparison; it is not a fresh external validation set. The [recorded validation run](https://github.com/LeonardLeo/email_spam_detection/actions/runs/47664082439) passed 5 automated tests and executed both modelling scripts. See the [experiment methodology](docs/recall-experiment.md) for the training-only selection procedure.
+
+## Classify a new message locally
+
+After running `python refine.py`, run `python predict.py` and type or paste a message. The command uses the refined model bundle and its stored threshold, rather than the classifier's default decision rule. Input is processed locally; only the label, score and threshold are printed. The score is not a calibrated probability. Load only trusted model bundles.
 
 ## Limitations
 
