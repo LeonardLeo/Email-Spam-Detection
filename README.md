@@ -6,6 +6,10 @@ Email spam is often recognisable from patterns in the subject and body, but some
 
 The source file is [Email Spam Detection/emails.csv](Email%20Spam%20Detection/emails.csv). It contains two fields: `text`, which holds the email content, and `spam`, where 1 indicates spam and 0 indicates a legitimate email. No sender reputation, attachment metadata or network information is included in the model.
 
+## Data provenance
+
+The 5,728-row, two-column dataset matches the structure and example ordering of MIT OpenCourseWare's [The Analytics Edge, Assignment 5](https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/assignment-5/). MIT identifies its underlying sources as an Enron mailbox, SpamAssassin and Project Honey Pot, drawing on Metsis, Androutsopoulos and Paliouras (2006). Local SHA-256: `a5d0d75d15d370ef2dd3229b30204b18deab6d3fd249206e89a2c58f901bcc77`. This is a provenance match, not verified byte identity. No unrestricted redistribution licence for the assembled third-party text has been verified.
+
 ## Method
 
 The first step is to check the expected columns, remove empty messages and unsupported labels, and exclude messages whose normalised text appears under conflicting labels. Remaining exact duplicates, ignoring case and repeated whitespace, are removed before splitting.
@@ -62,7 +66,7 @@ python -m venv .venv
 Activate the environment with `.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on macOS and Linux.
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c requirements-lock.txt
 python -m pytest -q
 python train.py
 python refine.py
@@ -98,7 +102,7 @@ Email Spam Detection/        Source dataset and original notebook
 
 ## Recall-oriented experiment: measured results
 
-Class-weighted logistic regression with combined word and character features achieved the highest training out-of-fold F2 score (98.90%). The threshold selected from those training scores was 0.4628.
+Class-weighted logistic regression with combined word and character features achieved the highest training out-of-fold F2 score (98.90%). The recorded threshold was 0.4628; another validated run returned 0.4611 with the same classification counts. Use the threshold stored with the fitted model.
 
 | Measure | Refined classifier |
 | --- | ---: |
