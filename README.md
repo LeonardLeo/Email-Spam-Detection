@@ -95,6 +95,10 @@ Email Spam Detection/        Source dataset and original notebook
 .github/workflows/            Automated validation
 ```
 
+## Recall-oriented experiment
+
+A follow-up experiment uses class weighting, character features and a threshold selected from training-only cross-validation. See the [experiment methodology](docs/recall-experiment.md) for the rationale and reproducible command. The original test split is reused, so this comparison is exploratory.
+
 ## Limitations
 
 This is an offline classification experiment. The split does not measure future performance or guarantee that related email campaigns fall into separate partitions. Text-only predictions cannot inspect malicious attachments, sender authenticity or phishing links. Model-estimated probabilities are not independently calibrated, and performance may change when the distribution of messages changes.
