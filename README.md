@@ -95,9 +95,30 @@ Email Spam Detection/        Source dataset and original notebook
 .github/workflows/            Automated validation
 ```
 
-## Recall-oriented experiment
+## Recall-oriented experiment: measured results
 
-A follow-up experiment uses class weighting, character features and a threshold selected from training-only cross-validation. See the [experiment methodology](docs/recall-experiment.md) for the rationale and reproducible command. The original test split is reused, so this comparison is exploratory.
+Class-weighted logistic regression with combined word and character features achieved the highest training out-of-fold F2 score (98.90%). The threshold selected from those training scores was 0.4628.
+
+| Measure | Refined classifier |
+| --- | ---: |
+| Accuracy | 99.28% |
+| Spam precision | 97.16% |
+| Spam recall | 100.00% |
+| Spam F1 | 98.56% |
+| Average precision | 0.9995 |
+
+| Prediction outcome | Initial logistic regression | Refined classifier |
+| --- | ---: | ---: |
+| Spam detected | 291 | 342 |
+| Spam missed | 51 | 0 |
+| Legitimate messages flagged | 0 | 10 |
+| Legitimate messages correctly retained | 1041 | 1031 |
+
+![Detection errors before and after recall-oriented modelling](docs/refined-comparison.svg)
+
+The increase in recall comes with false alarms. The appropriate threshold depends on the relative costs of missing spam and incorrectly blocking legitimate messages.
+
+The previous test partition is reused for this exploratory comparison; it is not a fresh external validation set. The [recorded validation run](https://github.com/LeonardLeo/email_spam_detection/actions/runs/47664082439) passed 5 automated tests and executed both modelling scripts. See the [experiment methodology](docs/recall-experiment.md) for the training-only selection procedure.
 
 ## Limitations
 

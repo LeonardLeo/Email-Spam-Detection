@@ -15,3 +15,23 @@ python refine.py
 The output includes the cross-validation choices, threshold, dataset hash, scikit-learn version, evaluation metrics and confusion matrix. The model bundle stores the fitted pipeline and its decision threshold. The original model and results are kept for comparison.
 
 The score returned by the classifier is not a calibrated probability. The F2 objective is a modelling choice, not an estimate of the real-world cost of missing or blocking a message.
+
+## Recorded experiment
+
+Class-weighted logistic regression with combined word and character features achieved the highest training out-of-fold F2 score (98.90%). The threshold selected from those training scores was 0.4628.
+
+| Measure | Refined classifier |
+| --- | ---: |
+| Accuracy | 99.28% |
+| Spam precision | 97.16% |
+| Spam recall | 100.00% |
+| Spam F1 | 98.56% |
+| Average precision | 0.9995 |
+
+| Prediction outcome | Initial logistic regression | Refined classifier |
+| --- | ---: | ---: |
+| Spam detected | 291 | 342 |
+| Spam missed | 51 | 0 |
+| Legitimate messages flagged | 0 | 10 |
+| Legitimate messages correctly retained | 1041 | 1031 |
+
