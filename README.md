@@ -35,6 +35,22 @@ The precision-recall chart shows how precision changes as recall increases acros
 
 The training command saves cleaning counts and metrics to `results/metrics.json`, confusion matrices to `results/confusion_matrices.png`, and the precision-recall chart to `results/precision_recall.png`. The fitted logistic regression pipeline is saved as `results/spam_classifier.joblib`.
 
+## Results on the supplied dataset
+
+The source file contains 5,728 messages. Removing 196 normalised duplicates leaves 5,532 unique messages, with 4,149 used for training and 1,383 held out for testing. The test set includes 1,041 legitimate messages and 342 spam messages.
+
+| Model | Accuracy | Spam recall | Spam F1 | Average precision |
+| --- | ---: | ---: | ---: | ---: |
+| Majority baseline | 75.3% | 0.0% | 0.000 | 0.2473 |
+| Naive Bayes | 84.9% | 38.9% | 0.560 | 0.9677 |
+| Logistic regression | 96.3% | 85.1% | 0.919 | 0.9997 |
+
+![Held-out comparison of detected and missed spam messages](docs/spam-recall.svg)
+
+Logistic regression identified 291 of the 342 spam messages, missing 51. Neither fitted classifier incorrectly flagged a legitimate message in this particular split. That does not mean false positives will never occur. Naive Bayes missed substantially more spam than logistic regression at the default decision threshold, despite achieving an accuracy above 84%.
+
+The [validation run](https://github.com/LeonardLeo/email_spam_detection/actions/runs/47658556110) contains the complete evaluation, confusion matrices, precision-recall chart and 3 passing automated tests.
+
 ## Run the analysis
 
 Use Python 3.11 from the repository root:
