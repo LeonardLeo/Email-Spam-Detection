@@ -1,6 +1,6 @@
 # Email Spam Detection
 
-Email spam is often recognisable from patterns in the subject and body, but some legitimate emails contain the same words as unwanted messages. This project compares machine learning methods for distinguishing the two, using the text of labelled emails rather than information about the sender or attachments.
+I built this project to compare how well different text classifiers detect spam in labelled emails. The main question is how many unwanted messages can be identified without flagging legitimate correspondence. A second evaluation checks whether the models still work when similar message templates are kept out of training.
 
 ## Dataset
 
@@ -53,7 +53,7 @@ The source file contains 5,728 messages. Removing 196 normalised duplicates leav
 
 Logistic regression identified 291 of the 342 spam messages, missing 51. Neither fitted classifier incorrectly flagged a legitimate message in this particular split. That does not mean false positives will never occur. Naive Bayes missed substantially more spam than logistic regression at the default decision threshold, despite achieving an accuracy above 84%.
 
-The [validation run](https://github.com/LeonardLeo/email_spam_detection/actions/runs/47658556110) contains the complete evaluation, confusion matrices, precision-recall chart and 3 passing automated tests.
+The [validation run](https://github.com/LeonardLeo/Email-Spam-Detection/actions/runs/47658556110) contains the complete evaluation, confusion matrices, precision-recall chart and 3 passing automated tests.
 
 ## Run the analysis
 
@@ -123,7 +123,7 @@ Class-weighted logistic regression with combined word and character features ach
 
 The increase in recall comes with false alarms. The appropriate threshold depends on the relative costs of missing spam and incorrectly blocking legitimate messages.
 
-The previous test partition is reused for this exploratory comparison; it is not a fresh external validation set. The [recorded validation run](https://github.com/LeonardLeo/email_spam_detection/actions/runs/47664082439) passed 5 automated tests and executed both modelling scripts. See the [experiment methodology](docs/recall-experiment.md) for the training-only selection procedure.
+The previous test partition is reused for this exploratory comparison; it is not a fresh external validation set. The [recorded validation run](https://github.com/LeonardLeo/Email-Spam-Detection/actions/runs/47664082439) passed 5 automated tests and executed both modelling scripts. See the [experiment methodology](docs/recall-experiment.md) for the training-only selection procedure.
 
 ## Classify a new message locally
 
@@ -132,6 +132,20 @@ After running `python refine.py`, run `python predict.py` and type or paste a me
 ## End-to-end validation
 
 After training, `python validate_inference.py` reloads the saved refined model and verifies that the predicted class uses its stored threshold. The automated workflow records this check in `results/inference_validation.json` and captures the installed dependencies in `results/environment.txt`. This verifies integration, not new predictive accuracy.
+
+## Testing unfamiliar message templates
+
+Removing exact duplicates does not prevent nearly identical messages from being divided between training and testing. For this experiment, URLs, email addresses and numbers are replaced with placeholders, and messages with at least 0.90 character n-gram cosine similarity are connected into groups. The group definition is fixed before modelling and does not use labels.
+
+The same word-and-character logistic regression is evaluated on a random split and a template-group split. Each threshold is chosen using out-of-fold predictions from its own training partition. Grouped validation also keeps templates together within the training folds.
+
+```bash
+python template_evaluation.py
+```
+
+The report `results/template_metrics.json` counts overlapping groups in the random split and records precision, recall, average precision and classification errors for both experiments. The accompanying `results/template_precision_recall.svg` shows the two precision-recall curves and their respective prevalence baselines. The [automated analysis](https://github.com/LeonardLeo/Email-Spam-Detection/actions) makes both available as aggregate artifacts.
+
+Similar text is only a proxy for shared campaigns; this is not chronological or external validation. The two splits also contain different messages, so differences in performance cannot be attributed solely to template overlap.
 
 ## Limitations
 
