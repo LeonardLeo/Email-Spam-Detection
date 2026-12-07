@@ -96,7 +96,7 @@ Only load model files from trusted sources.
 train.py                     Data preparation, training and evaluation
 tests/                       Automated checks
 requirements.txt             Python dependencies
-Email Spam Detection/        Source dataset and original notebook
+Email Spam Detection/        Source dataset and analysis notebook
 .github/workflows/            Automated validation
 ```
 
